@@ -47,12 +47,12 @@ jobs:
         key: ${{ SECRETS.EC2_KEY }}
         script: |
          set -e
-         docker pull ${{ env.IMAGE_NAME }:latest
+         docker pull ${{ env.IMAGE_NAME }}:latest
          docker stop ${{ env.CONTAINER_NAME }} || true
          docker rm ${{ env.CONTAINER_NAME }} || true
          docker run -d \
           --name ${{ env.CONTAINER_NAME }} \
           --restart unless-stopped \
-          -p {{env.HOST_PORT::env.APP_PORT}} \
+          -p ${{env.HOST_PORT::env.APP_PORT}} \
           ${{env.IMAGE_NAME}}:latest 
          docker image prune -f
