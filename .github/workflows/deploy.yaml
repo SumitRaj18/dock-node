@@ -53,6 +53,6 @@ jobs:
          docker run -d \
           --name ${{ env.CONTAINER_NAME }} \
           --restart unless-stopped \
-          -p ${{env.HOST_PORT::env.APP_PORT}} \
+          -p ${{env.HOST_PORT}}:${{env.APP_PORT}} \
           ${{env.IMAGE_NAME}}:latest 
          docker image prune -f
